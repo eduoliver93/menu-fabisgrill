@@ -1366,6 +1366,19 @@
         drinks: document.getElementById('drinks')
     };
 
+    function loadSectionImages(tabId) {
+        const section = sectionsMap[tabId];
+        if (!section) return;
+
+        section.querySelectorAll('.dish-img').forEach((img, index) => {
+            img.loading = 'eager';
+            img.decoding = 'async';
+            if (index < 2) img.fetchPriority = 'high';
+        });
+    }
+
+    loadSectionImages('maincourse');
+
     function scrollToActiveSectionTop() {
         const activeSection = document.querySelector('.menu-section.active-section');
         if (activeSection) {
@@ -1380,6 +1393,7 @@
     function activateTab(tabId) {
         Object.values(sectionsMap).forEach(sec => { if(sec) sec.classList.remove('active-section'); });
         if(sectionsMap[tabId]) sectionsMap[tabId].classList.add('active-section');
+        loadSectionImages(tabId);
         tabs.forEach(btn => {
             btn.classList.remove('active');
             if(btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
