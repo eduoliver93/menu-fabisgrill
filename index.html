@@ -75,6 +75,7 @@
         .intro-tagline { color: #e6bc7e; font: italic 1.25rem Georgia, 'Times New Roman', serif; letter-spacing: .04em; }
         .intro-instagram { margin-top: .65rem; color: #e6bc7e; font-size: 1rem; letter-spacing: .08em; }
         .intro-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+        .intro-active .container { visibility: hidden; }
         @keyframes intro-approach { from { transform: scale(.72); } to { transform: scale(1.12); } }
         @media (prefers-reduced-motion: reduce) { .intro-logo { animation: none; transform: scale(1); } .intro-screen, .intro-screen::before, .intro-screen::after { animation: none; transition: none; } }
 
@@ -894,7 +895,7 @@
         }
     </style>
 </head>
-<body>
+<body class="intro-active">
 <section class="intro-screen" id="introScreen" aria-label="Loading Fabi's Grill menu">
     <div class="intro-content">
         <img class="intro-logo" src="logo-fabis.png" alt="Fabi's Grill">
@@ -1105,7 +1106,10 @@
     const introScreen = document.getElementById('introScreen');
     const closeIntro = () => {
         introScreen.classList.add('is-leaving');
-        window.setTimeout(() => introScreen.remove(), 400);
+        window.setTimeout(() => {
+            introScreen.remove();
+            document.body.classList.remove('intro-active');
+        }, 400);
     };
     window.setTimeout(closeIntro, 3000);
 
