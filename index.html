@@ -19,6 +19,65 @@
             scroll-behavior: smooth;
         }
 
+        .intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+            overflow: hidden;
+            color: #fff4df;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 62%, rgba(174, 76, 29, .2) 0%, transparent 44%),
+                radial-gradient(ellipse at 12% 18%, rgba(116, 68, 39, .24) 0%, transparent 44%),
+                radial-gradient(ellipse at 90% 85%, rgba(100, 48, 26, .26) 0%, transparent 46%),
+                linear-gradient(145deg, #211710 0%, #3a281c 48%, #241810 100%);
+            transition: opacity .35s ease, visibility .35s ease;
+        }
+
+        .intro-screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .7;
+            background:
+                radial-gradient(ellipse 32% 45% at 0% 82%, rgba(201,67,22,.24), transparent 100%),
+                radial-gradient(ellipse 32% 45% at 100% 78%, rgba(238,115,31,.2), transparent 100%),
+                radial-gradient(ellipse 75% 22% at 50% 100%, rgba(215,67,22,.2), transparent 100%);
+            animation: ember-glow 5s ease-in-out infinite alternate;
+        }
+
+        .intro-screen::after {
+            content: "";
+            position: absolute;
+            inset: auto -8% -18px;
+            height: clamp(100px, 24vh, 220px);
+            pointer-events: none;
+            opacity: .62;
+            background:
+                radial-gradient(ellipse 7% 100% at 4% 100%, rgba(255,126,37,.28), transparent 72%),
+                radial-gradient(ellipse 9% 100% at 17% 100%, rgba(201,67,22,.28), transparent 72%),
+                radial-gradient(ellipse 8% 100% at 31% 100%, rgba(255,166,55,.22), transparent 72%),
+                radial-gradient(ellipse 11% 100% at 47% 100%, rgba(201,67,22,.25), transparent 72%),
+                radial-gradient(ellipse 8% 100% at 62% 100%, rgba(255,126,37,.23), transparent 72%),
+                radial-gradient(ellipse 10% 100% at 78% 100%, rgba(201,67,22,.26), transparent 72%),
+                radial-gradient(ellipse 9% 100% at 96% 100%, rgba(255,166,55,.24), transparent 72%);
+            filter: blur(8px);
+            transform-origin: bottom;
+            animation: flame-flicker 2.8s ease-in-out infinite alternate;
+        }
+
+        .intro-content { position: relative; z-index: 1; width: min(100%, 340px); }
+        .intro-logo { display: block; width: min(58vw, 210px); max-height: 210px; object-fit: contain; margin: 0 auto 1rem; transform: scale(.72); animation: intro-approach 2.8s cubic-bezier(.2,.65,.3,1) forwards; }
+        .intro-tagline { color: #e6bc7e; font: italic 1.25rem Georgia, 'Times New Roman', serif; letter-spacing: .04em; }
+        .intro-instagram { margin-top: .65rem; color: #e6bc7e; font-size: 1rem; letter-spacing: .08em; }
+        .intro-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+        @keyframes intro-approach { from { transform: scale(.72); } to { transform: scale(1.12); } }
+        @media (prefers-reduced-motion: reduce) { .intro-logo { animation: none; transform: scale(1); } .intro-screen, .intro-screen::before, .intro-screen::after { animation: none; transition: none; } }
+
         .ember-atmosphere {
             position: fixed;
             inset: 0;
@@ -836,6 +895,13 @@
     </style>
 </head>
 <body>
+<section class="intro-screen" id="introScreen" aria-label="Loading Fabi's Grill menu">
+    <div class="intro-content">
+        <img class="intro-logo" src="logo-fabis.png" alt="Fabi's Grill">
+        <p class="intro-tagline">✦ Fire · Flavor · Soul ✦</p>
+        <p class="intro-instagram">@fabisgrilltemplebar</p>
+    </div>
+</section>
 <div class="ember-atmosphere" aria-hidden="true">
     <span class="ember" style="--ember-x: 2%; --ember-size: 3px; --ember-duration: 7s; --ember-delay: -2s; --ember-drift: 34px;"></span>
     <span class="ember" style="--ember-x: 8%; --ember-size: 2px; --ember-duration: 9s; --ember-delay: -5s; --ember-drift: -28px;"></span>
@@ -1036,6 +1102,13 @@
 </div>
 
 <script>
+    const introScreen = document.getElementById('introScreen');
+    const closeIntro = () => {
+        introScreen.classList.add('is-leaving');
+        window.setTimeout(() => introScreen.remove(), 400);
+    };
+    window.setTimeout(closeIntro, 3000);
+
     if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
     }
